@@ -1,0 +1,206 @@
+/* Shared by Projects (Project_Portfolio) and Internships (Hall_of_Fame).
+   Relies on .page-main/.panel/.chip/.bar-row layout primitives from About.css. */
+
+.artifact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2.4rem;
+}
+
+.artifact-card {
+  position: relative;
+  border-radius: 14px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.artifact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* glass cards sit on the photo → dark-on-glass text; dark cards → light text */
+.artifact-card.surface-glass {
+  color: var(--text-on-glass);
+}
+
+.artifact-card.surface-glass .artifact-title {
+  color: var(--text-on-glass);
+}
+
+.artifact-card.surface-card {
+  color: var(--text-body);
+}
+
+.artifact-card.surface-card .artifact-title {
+  color: var(--text-heading);
+}
+
+.artifact-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.artifact-level {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.artifact-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.artifact-subtitle {
+  font-size: 0.68rem;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.artifact-tagline {
+  font-style: italic;
+  font-size: 0.92rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.artifact-blurb {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.artifact-bar {
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.repo-link {
+  color: var(--accent);
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+
+.repo-link:hover {
+  text-decoration: underline;
+}
+
+/* Hall of Fame */
+
+.fame-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2.4rem;
+}
+
+.fame-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.org-logo {
+  height: 34px;
+  align-self: flex-start;
+  /* light plate so dark logo artwork stays visible on dark cards */
+  background: color-mix(in srgb, var(--btn-primary-text) 92%, transparent);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  object-fit: contain;
+}
+
+.fame-col-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 0.2rem;
+}
+
+.trophy-tile {
+  position: relative;
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem 1.1rem 3.4rem;
+  color: var(--text-body);
+  border-left: 3px solid var(--accent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trophy-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.trophy-badge {
+  position: absolute;
+  left: 1rem;
+  top: 1.05rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.trophy-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 0.3rem;
+}
+
+.trophy-desc {
+  font-size: 0.88rem;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.trophy-tile.is-locked {
+  opacity: 0.45;
+}
+
+.metrics-panel {
+  margin-bottom: 1rem;
+}
+
+.metrics-title {
+  font-size: 1.6rem;
+  color: var(--text-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0.8rem 0 1.4rem;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.6rem;
+  align-items: center;
+}
+
+.metrics-image img {
+  height: 170px;
+}
+
+@media (max-width: 900px) {
+  .fame-grid,
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,35 @@
+.theme-toggle {
+  position: fixed;
+  top: 1.2rem;
+  right: 2rem;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Each swatch advertises the theme it activates, so these two colors are the
+   one allowed exception to the tokens-only rule — they can't come from the
+   active theme's variables. */
+.swatch-daylight {
+  background: #f2678f;
+}
+
+.swatch-bluesync {
+  background: #5b84c4;
+}
+
+.theme-swatch.is-active {
+  box-shadow: 0 0 0 2px var(--surface-glass-bg), 0 0 0 4px var(--text-on-glass);
+  transform: scale(1.05);
+}

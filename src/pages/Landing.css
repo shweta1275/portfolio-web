@@ -1,0 +1,133 @@
+.landing {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.landing-brand {
+  align-self: flex-start;
+  border-radius: 14px;
+  padding: 1rem 1.6rem;
+}
+
+.landing-brand h1 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-on-glass);
+  margin: 0;
+}
+
+.landing-brand p {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-on-glass);
+  opacity: 0.7;
+}
+
+.landing-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2rem;
+  padding: 3rem 0;
+}
+
+.hud-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: min(720px, 94vw);
+  padding: 2.6rem 3rem;
+  border-radius: 20px;
+  text-decoration: none;
+  text-align: center;
+  align-items: center;
+  animation: hud-float 6s ease-in-out infinite;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hud-card:nth-child(2) {
+  animation-delay: -2s;
+}
+
+.hud-card:nth-child(3) {
+  animation-delay: -4s;
+}
+
+.hud-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--accent) 30%, transparent);
+  animation-play-state: paused;
+}
+
+@keyframes hud-float {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -8px; }
+}
+
+.hud-card-kicker {
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.hud-card-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-on-glass);
+}
+
+.hud-card-stat {
+  font-size: 0.85rem;
+  color: var(--text-on-glass);
+  opacity: 0.65;
+}
+
+.sector-card {
+  position: absolute;
+  right: 2rem;
+  bottom: 6.5rem;
+  border-radius: 14px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+}
+
+.sector-kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.sector-name {
+  margin: 0.35rem 0 0.3rem;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+.sector-coords {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.landing-footer {
+  width: 100%;
+  border-radius: 12px;
+  padding: 0.2rem 1.4rem 0.6rem;
+}
+
+@media (max-width: 900px) {
+  .sector-card {
+    position: static;
+    margin: 1.5rem 0;
+  }
+}

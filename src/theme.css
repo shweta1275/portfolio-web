@@ -1,0 +1,121 @@
+/* Design tokens — the ONLY place raw color values may appear (see CLAUDE.md).
+   Themes switch via data-theme on <html>. */
+
+:root[data-theme='daylight'] {
+  --bg-page: linear-gradient(180deg, #e8ddcd 0%, #d9cbb6 45%, #c4b49e 100%);
+  --bg-photo: url('/photos/newyorklightbg.jpg');
+  --bg-photo-filter: saturate(1.05);
+  --bg-photo-overlay: linear-gradient(180deg, rgba(20, 12, 6, 0.25) 0%, rgba(20, 12, 6, 0.05) 30%, rgba(20, 12, 6, 0.3) 100%);
+
+  --surface-glass-bg: rgba(255, 255, 255, 0.12);
+  --surface-glass-border: rgba(255, 255, 255, 0.25);
+  --surface-glass-blur: 14px;
+
+  --surface-card-bg: rgba(36, 26, 18, 0.78);
+  --surface-card-border: 1px solid #f2678f;
+  --surface-card-blur: 16px;
+
+  --btn-primary-bg: #6c4fc1;
+  --btn-primary-text: #ffffff;
+
+  --accent: #f2678f;
+
+  --chip-bg: rgba(20, 14, 8, 0.55);
+
+  /* text on dark cards/panels */
+  --text-heading: #fff7f0;
+  --text-body: #f0e6dc;
+  --text-muted: rgba(240, 230, 220, 0.6);
+
+  /* text sitting directly on the page background or glass */
+  --text-on-bg-heading: #241a12;
+  --text-on-bg-body: rgba(36, 26, 18, 0.85);
+  --text-on-bg-muted: rgba(36, 26, 18, 0.55);
+  --text-on-glass: #241a12;
+
+  --progress-track: rgba(36, 26, 18, 0.2);
+  --progress-fill: var(--accent);
+}
+
+:root[data-theme='bluesync'] {
+  --bg-page: linear-gradient(180deg, #c7cdd8 0%, #aeb7c6 50%, #9aa5b8 100%);
+  --bg-photo: url('/photos/newyorkdarkbg.jpg');
+  --bg-photo-filter: saturate(0.9) brightness(1.12);
+  --bg-photo-overlay: linear-gradient(180deg, rgba(27, 36, 64, 0.12) 0%, rgba(27, 36, 64, 0.04) 40%, rgba(27, 36, 64, 0.15) 100%);
+
+  --surface-glass-bg: rgba(255, 255, 255, 0.75);
+  --surface-glass-border: transparent;
+  --surface-glass-blur: 14px;
+
+  --surface-card-bg: rgba(27, 36, 64, 0.95);
+  --surface-card-border: none;
+  --surface-card-blur: 6px;
+
+  --btn-primary-bg: #3d5a99;
+  --btn-primary-text: #ffffff;
+
+  --accent: #5b84c4;
+
+  --chip-bg: #2a3a5e;
+
+  --text-heading: #f4f7fc;
+  --text-body: #d8e0ee;
+  --text-muted: rgba(216, 224, 238, 0.55);
+
+  --text-on-bg-heading: #1b2440;
+  --text-on-bg-body: rgba(27, 36, 64, 0.85);
+  --text-on-bg-muted: rgba(27, 36, 64, 0.55);
+  --text-on-glass: #1b2440;
+
+  --progress-track: rgba(91, 132, 196, 0.25);
+  --progress-fill: var(--accent);
+}
+
+/* The three allowed surfaces */
+
+.surface-glass {
+  background: var(--surface-glass-bg);
+  border: 1px solid var(--surface-glass-border);
+  backdrop-filter: blur(var(--surface-glass-blur));
+  -webkit-backdrop-filter: blur(var(--surface-glass-blur));
+}
+
+.surface-card {
+  background: var(--surface-card-bg);
+  border: var(--surface-card-border);
+  backdrop-filter: blur(var(--surface-card-blur));
+  -webkit-backdrop-filter: blur(var(--surface-card-blur));
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.4rem;
+  cursor: pointer;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+
+/* labels, captions, tags, buttons */
+.label-mono {
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.progress-track {
+  background: var(--progress-track);
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--progress-fill);
+  height: 100%;
+  border-radius: 999px;
+}
