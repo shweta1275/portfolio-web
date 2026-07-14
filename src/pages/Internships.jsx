@@ -58,7 +58,7 @@ export default function Internships() {
     <main className="fame-page" ref={scopeRef}>
       <Sidebar />
       <div className="page-main">
-        <header className="page-header surface-glass">
+        <header className="page-header surface-glass reveal">
           <h1>Internships &amp; Achievements</h1>
           <p>Where I've worked, what I shipped, and the wins along the way.</p>
         </header>

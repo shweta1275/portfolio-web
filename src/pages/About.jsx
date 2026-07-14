@@ -35,7 +35,7 @@ export default function About() {
     <main className="profile-page" ref={scopeRef}>
       <Sidebar />
       <div className="page-main">
-        <header className="page-header surface-glass">
+        <header className="page-header surface-glass reveal">
           <h1>About Me</h1>
           <p>The person behind the projects.</p>
         </header>

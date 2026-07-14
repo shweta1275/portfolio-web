@@ -10,7 +10,15 @@ export default function useReveal(scopeRef) {
 
     function check() {
       ticking = false
-      const limit = window.innerHeight * 0.92
+      const vh = window.innerHeight || document.documentElement.clientHeight
+      if (!vh) {
+        // can't measure the viewport — never leave content hidden
+        pending.forEach((el) => el.classList.add('is-revealed'))
+        pending.clear()
+        detach()
+        return
+      }
+      const limit = vh * 0.92
       pending.forEach((el) => {
         if (el.getBoundingClientRect().top < limit) {
           el.classList.add('is-revealed')

@@ -53,7 +53,7 @@ export default function Projects() {
     <main className="projects-page" ref={scopeRef}>
       <Sidebar />
       <div className="page-main">
-        <header className="page-header surface-glass">
+        <header className="page-header surface-glass reveal">
           <h1>Projects</h1>
           <p>
             AI/ML systems that know when they might be wrong — and one unserious extension that keeps me honest.
@@ -62,7 +62,7 @@ export default function Projects() {
 
         <div className="artifact-grid">
           {projects.map((p) => (
-            <article className="artifact-card surface-glass reveal" key={p.title}>
+            <article className="artifact-card surface-card reveal" key={p.title}>
               <div className="artifact-head">
                 <span className="artifact-level label-mono">{p.level}</span>
               </div>

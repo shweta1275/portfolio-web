@@ -82,13 +82,12 @@
 .hud-card-title {
   font-size: 2.5rem;
   font-weight: 800;
-  color: var(--text-on-glass);
+  color: var(--text-heading);
 }
 
 .hud-card-stat {
   font-size: 0.85rem;
-  color: var(--text-on-glass);
-  opacity: 0.65;
+  color: var(--text-muted);
 }
 
 .sector-card {
